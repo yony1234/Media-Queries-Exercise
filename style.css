@@ -1,0 +1,91 @@
+h1 {
+  color: gray;
+  font-size: 50px;
+  margin: 0;
+}
+
+body {
+  height: 100vh;
+}
+
+/* START BELOW THIS LINE */
+
+/* 1️⃣ Background color: navy blue when width ≤ 800px */
+@media (max-width: 800px) {
+  body {
+    background-color: navy;
+  }
+}
+
+/* 2️⃣ Background color: orange when width ≤ 600px */
+@media (max-width: 600px) {
+  body {
+    background-color: orange;
+  }
+}
+
+/* 3️⃣ "One" = dashed border, "Three" = dotted border when width ≥ 600px AND height ≤ 400px */
+@media (min-width: 600px) and (max-height: 400px) {
+  #one {
+    border: 10px dashed gray;
+  }
+  #three {
+    border: 10px dotted gray;
+  }
+}
+
+/* 4️⃣ "Two" = top border when width ≥ 900px OR height ≥ 500px */
+@media (min-width: 900px), (min-height: 500px) {
+  #two {
+    border-top: 10px solid gray;
+  }
+}
+
+/* 5️⃣ Landscape mode: show h1s in a row */
+@media (orientation: landscape) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+  }
+}
+
+/* 6️⃣ Portrait mode: show h1s in a centered column */
+@media (orientation: portrait) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+}
+
+/* 🅱️ BONUS 1: Print mode — text uppercase + green */
+@media print {
+  h1 {
+    text-transform: uppercase;
+    color: green;
+  }
+}
+
+/* 🅱️ BONUS 2: Make "Two" match background color when not white */
+@media (max-width: 800px) {
+  #two {
+    color: navy;
+  }
+}
+
+@media (max-width: 600px) {
+  #two {
+    color: orange;
+  }
+}
+
+/* 🅱️ BONUS 3: Italicize text for width 750–775px AND height 550–575px */
+@media (min-width: 750px) and (max-width: 775px)
+       and (min-height: 550px) and (max-height: 575px) {
+  body {
+    font-style: italic;
+  }
+}
